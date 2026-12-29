@@ -65,7 +65,7 @@ fun HomeScreen(
                         Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Champagne))
                     }
                     Column {
-                        Text("SONORA", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp, color = Alabaster)
+                        Text("NMUSIC", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp, color = Alabaster)
                         Text("HI-FI ARCHIVE", fontSize = 8.5.sp, fontFamily = FontFamily.Monospace, letterSpacing = 2.sp, color = Ash)
                     }
                 }
@@ -726,7 +726,7 @@ fun SettingsScreen(state: SonoraUiState, vm: SonoraViewModel) {
         item {
             Surface(color = ObsidianCard, shape = RoundedCornerShape(16.dp), border = BorderStroke(0.8.dp, Hairline)) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Sonora Hi-Fi Android v1.0", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Alabaster)
+                    Text("Nmusic Android v1.0", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Alabaster)
                     Text("Media3 ExoPlayer 1.4.1 · Hardware AudioFX Equalizer · OkHttp Range Streaming", fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, color = Pewter)
                     Text("Hỗ trợ: FLAC, WAV (16/24/32-bit PCM), ALAC, AIFF, M4A, OGG, OPUS, MP3", fontSize = 12.sp, color = Ash)
                 }

@@ -10,4 +10,4 @@ captures/
 .cxx/
 *.keystore
 *.jks
-Sonora-Lossless-debug.apk
+*.apk

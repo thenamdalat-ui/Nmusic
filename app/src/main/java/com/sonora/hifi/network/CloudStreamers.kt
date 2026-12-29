@@ -38,7 +38,7 @@ object CloudStreamers {
         })
         .addInterceptor { chain ->
             val req = chain.request().newBuilder()
-                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) SonoraHiFi/1.0")
+                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) Nmusic/1.0")
                 .build()
             chain.proceed(req)
         }

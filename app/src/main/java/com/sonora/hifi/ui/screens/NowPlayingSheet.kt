@@ -84,7 +84,7 @@ fun NowPlayingOverlay(
                     Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Đóng", tint = Alabaster, modifier = Modifier.size(30.dp))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("SONORA MASTER", fontSize = 10.sp, fontFamily = FontFamily.Monospace, letterSpacing = 1.6.sp, color = Champagne)
+                    Text("NMUSIC MASTER", fontSize = 10.sp, fontFamily = FontFamily.Monospace, letterSpacing = 1.6.sp, color = Champagne)
                     Text(track.sourceLabel, fontSize = 11.sp, color = Pewter)
                 }
                 IconButton(onClick = { vm.toggleVinylMode() }) {

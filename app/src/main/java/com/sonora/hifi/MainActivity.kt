@@ -16,6 +16,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -110,7 +111,7 @@ class MainActivity : ComponentActivity() {
                                         NavTab.HOME to Icons.Rounded.Home,
                                         NavTab.LIBRARY to Icons.Rounded.LibraryMusic,
                                         NavTab.SOURCES to Icons.Rounded.CloudQueue,
-                                        NavTab.PLAYLISTS to Icons.Rounded.QueueMusic,
+                                        NavTab.PLAYLISTS to Icons.AutoMirrored.Rounded.QueueMusic,
                                         NavTab.SETTINGS to Icons.Rounded.Settings
                                     ).forEach { (tab, icon) ->
                                         NavigationBarItem(

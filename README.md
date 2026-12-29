@@ -1,4 +1,4 @@
-# Sonora Hi-Fi — Ứng Dụng Nghe Nhạc Lossless Cho Android
+# Nmusic — Ứng Dụng Nghe Nhạc Lossless Cho Android
 
 Ứng dụng Android gốc (**Kotlin + Jetpack Compose + Media3 ExoPlayer**) với giao diện **Warm Obsidian & Champagne Gold**, hỗ trợ phát nhạc lossless cục bộ và stream trực tiếp từ **Google Drive**, **Telegram Bot / bài đăng công khai**, hoặc **URL trực tiếp**.
 
@@ -14,5 +14,5 @@
 - **Đi kèm sẵn 2 bản mẫu WAV 24-bit lossless** và 4 ảnh bìa độ phân giải cao.
 
 ## Cài đặt & Build
-- Cài trực tiếp file APK: `app/build/outputs/apk/debug/app-debug.apk` (hoặc bản sao `Sonora-Lossless-debug.apk` ở thư mục gốc).
+- Cài trực tiếp file APK: `app/build/outputs/apk/debug/app-debug.apk` (hoặc bản sao `Nmusic-Lossless-debug.apk`).
 - Hoặc mở thư mục `sonora-android` bằng **Android Studio** / chạy `gradle assembleDebug` (cần JDK 17/21 & Android SDK 35).
