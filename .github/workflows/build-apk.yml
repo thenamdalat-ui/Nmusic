@@ -3,7 +3,11 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -23,10 +27,36 @@ jobs:
           gradle-version: '8.8'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk Nmusic-Lossless-debug.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Nmusic-Lossless-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Nmusic-Lossless-debug.apk
+
+      - name: Publish GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            TAG="v1.0.0"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Nmusic-Lossless-debug.apk --clobber
+          else
+            gh release create "$TAG" Nmusic-Lossless-debug.apk \
+              --title "Nmusic $TAG — Lossless Player for Android" \
+              --notes "Tải trực tiếp **Nmusic-Lossless-debug.apk** bên dưới để cài đặt trên Android 8.0+ (API 26+).
+
+          ### Tính năng nổi bật
+          - Phát lossless nền với **Media3 ExoPlayer 1.4.1** & điều khiển màn hình khoá / Bluetooth
+          - Hỗ trợ **FLAC, WAV (PCM 16/24/32-bit), ALAC, AIFF, M4A, OGG, OPUS, MP3**
+          - Stream trực tiếp từ **Google Drive** (vượt cảnh báo file lớn, tua HTTP Range) & **Telegram** (bài đăng công khai hoặc hộp thư Telegram Bot)
+          - **Equalizer phần cứng** (Android AudioFX) + 8 preset + Bass Boost + Loudness Enhancer
+          - Lời bài hát đồng bộ \`.lrc\` (nhấn dòng để tua, chỉnh sửa trong app) & chế độ đĩa than xoay
+          - Tích hợp sẵn 2 bản mẫu **WAV 24-bit stereo lossless** để nghe thử ngay"
+          fi
